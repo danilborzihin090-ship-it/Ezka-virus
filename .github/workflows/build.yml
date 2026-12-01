@@ -1,0 +1,18 @@
+name: Build Windows EXE
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup MSVC
+      uses: ilammy/msvc-dev-cmd@v1
+    - name: Compile
+      run: |
+        cl Virus.cpp /EHsc /O2 /Fe:virus.exe /link d3d11.lib dxgi.lib sapi.lib urlmon.lib winmm.lib
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: virus_exe
+        path: virus.exe
